@@ -1,77 +1,137 @@
 # Rock Paper Scissors
 
-A simple and interactive Rock Paper Scissors game built using HTML, CSS, JavaScript, and Bootstrap. The player competes against a computer opponent that makes random choices, with real-time score tracking and an option to reset the game.
+A lightweight browser game where a player competes against a computer opponent. Each round uses the classic Rock–Paper–Scissors rules, with randomized bot moves, immediate results and cumulative score tracking.
+
+[Report an issue](https://github.com/Phinix-Morgan/rock-paper-scissor/issues)
 
 ## Features
 
-- Play against a computer with randomly generated moves.
-- Real-time score tracking for both the player and the bot.
-- Instant game result after every move.
-- Draw detection.
+- Single-player gameplay against a randomized computer opponent.
+- Rock, paper and scissors selections with image-based controls.
+- Immediate win, loss or draw feedback.
+- Independent player and bot score counters.
 - One-click game reset.
-- Responsive layout using Bootstrap.
 
-## Technologies Used
+## Technology stack
 
-- HTML5
-- CSS3
-- JavaScript (ES6)
-- Bootstrap
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Game controls, result message and scoreboard |
+| CSS3 | Game layout and visual styling |
+| JavaScript | Random move generation, round evaluation and state updates |
+| Bootstrap 5.3.3 | Locally bundled layout, table and button styling |
 
-## Project Structure
+## Getting started
 
-- `index.html` – Main webpage containing the game interface.
-- `p3.css` – Custom styling for the game layout.
-- `p3.js` – Handles game logic, score management, and event handling.
-- `images/` – Stores icons for Rock, Paper, and Scissors.
-- `css/` – Local Bootstrap CSS files.
-- `js/` – Local Bootstrap JavaScript files.
+### Prerequisites
 
-## Game Logic
+- A modern web browser with JavaScript enabled.
+- Git, if cloning the repository; alternatively, download and extract the GitHub ZIP.
+- Python 3, only for the optional local HTTP server.
 
-- The player selects either Rock, Paper, or Scissors.
-- The computer randomly generates its move.
-- The winner is determined using the standard Rock-Paper-Scissors rules.
-- Scores are updated immediately after each round.
-- The Reset button clears the scores and starts a new game.
+All game assets and Bootstrap dependencies are included in the repository. No npm installation, build step, API keys, environment variables, external service or backend is required.
 
-## Getting Started
-
-### Clone the repository
+### 1. Get the source
 
 ```bash
 git clone https://github.com/Phinix-Morgan/rock-paper-scissor.git
 cd rock-paper-scissor
 ```
 
-### Run the project
+### 2. Run locally
 
-Open `index.html` in your preferred web browser.
+**Option A — open directly**
 
-No additional installation or dependencies are required.
+Open `index.html` in your browser. On Linux, you can use `xdg-open index.html` from the repository root.
 
-## What I Learned
+**Option B — serve over HTTP**
 
-While building this project, I practiced:
+```bash
+python3 -m http.server 8000
+```
 
-- JavaScript event handling
-- DOM manipulation
-- Conditional game logic
-- Random number generation
-- Updating HTML dynamically
-- Basic responsive web design
-- Working with Bootstrap
+On Windows, use `py -m http.server 8000` if Python is installed via the Python launcher.
 
-## Future Improvements
+Visit [http://localhost:8000](http://localhost:8000). Press `Ctrl+C` to stop the server.
 
-- Add game animations.
-- Display the computer's selected move visually.
-- Add sound effects.
-- Keep match history.
-- Add difficulty levels.
-- Implement multiplayer mode.
-- Add Dark Mode.
+## How to play
+
+1. Select the image representing rock, paper or scissors.
+2. The bot randomly chooses one of the same three moves.
+3. Read the result displayed beneath the scoreboard: **You Win**, **Bot Win**, or **game draw**.
+4. Play additional rounds to accumulate points.
+5. Select **Reset Game** to reset both scores to zero and begin again.
+
+The game has no fixed round limit. Reloading the page also resets the scores.
+
+## Game rules
+
+The table describes the result from the player's perspective.
+
+| Player / Bot | Rock | Paper | Scissors |
+| --- | --- | --- | --- |
+| **Rock** | Draw | Lose | Win |
+| **Paper** | Win | Draw | Lose |
+| **Scissors** | Lose | Win | Draw |
+
+A win awards one point to the winning side. A draw awards no points.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Player selects a move] --> B[Bot selects a random move]
+    B --> C{Compare moves}
+    C -->|Same| D[Display draw]
+    C -->|Player wins| E[Increment player score]
+    C -->|Bot wins| F[Increment bot score]
+    E --> G[Update scoreboard and result]
+    F --> G
+    D --> H[Wait for next move]
+    G --> H
+```
+
+`p3.js` selects the bot's move using `Math.random()`, compares it with the player's choice, updates the winning score, and renders the result. Scores are held in JavaScript variables for the current page session; no persistent storage is used.
+
+## Project structure
+
+```text
+rock-paper-scissor/
+├── index.html    # Game interface and scoreboard
+├── p3.js         # Round logic, score updates and reset
+├── p3.css        # Custom game styling
+├── images/      # Rock, paper and scissors images
+├── css/         # Bundled Bootstrap CSS assets
+├── js/          # Bundled Bootstrap JavaScript assets
+└── README.md
+```
+
+## Manual verification
+
+| Check | Expected behavior |
+| --- | --- |
+| Open the game | Both scores start at zero. |
+| Select any move | One result is displayed for the round. |
+| Win or lose a round | Only the winning side's score increases by one. |
+| Draw a round | Neither score changes. |
+| Select Reset Game | Scores return to zero and the prompt resets. |
+| Refresh the page | A new session begins with zero scores. |
+
+Bot outcomes are randomized; repeat rounds to observe all three result types.
+
+## Deployment
+
+Publish the repository root as a static site with `index.html` as its entry point. For GitHub Pages, select the branch containing the site and the root (`/`) folder under **Settings → Pages**. Keep the image and Bootstrap directories intact.
+
+## Limitations
+
+- The opponent uses random moves rather than adaptive AI.
+- The bot's exact move is logged to the browser developer console, not shown in the game interface.
+- Scores are not saved between page sessions.
+- The current image-based move controls are click-driven and do not implement dedicated keyboard interaction.
+
+If the layout or images are missing, verify that `images/`, `css/`, `js/` and `p3.css` are available at their original relative paths.
 
 ## License
 
-This project is licensed under the MIT License.
+The original project documentation identifies the MIT License. A standalone project license file has not yet been included. Bundled Bootstrap assets retain their upstream license notices.
